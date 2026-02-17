@@ -1,7 +1,7 @@
 #include "lexer.h"
 
 int lexString(const std::string& rawText, std::vector<std::pair<TokenId, std::string::const_iterator> >& tokens) {
-    TokenId currentToken = TokenId::EndOfFile;
+    TokenId currentToken = TokenId::NullToken;
     for(auto cit = rawText.begin(); cit != rawText.end(); ++cit) {
         switch(*cit)
         {
@@ -31,6 +31,6 @@ int lexString(const std::string& rawText, std::vector<std::pair<TokenId, std::st
         }
         tokens.push_back(std::make_pair(currentToken, cit));
     }
-    tokens.push_back(std::make_pair(TokenId::EndOfFile, rawText.end()));
+    tokens.push_back(std::make_pair(TokenId::NullToken, rawText.end()));
     return 0;
 }

@@ -11,9 +11,10 @@ enum class TokenId {
     Minus,
     Prod,
     Div,
-    EndOfFile
+    Num,
+    NullToken
 };
 
-int lexString(const std::string rawText, std::vector<std::pair<TokenId, std::string::iterator> >& tokens);
+int lexString(const std::string& rawText, std::vector<std::pair<TokenId, std::string::const_iterator> >& tokens);
 
 #endif

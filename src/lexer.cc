@@ -2,7 +2,8 @@
 
 int lexString(const std::string& rawText, std::vector<std::pair<TokenId, std::string::const_iterator> >& tokens) {
     TokenId currentToken = TokenId::NullToken;
-    for(auto cit = rawText.begin(); cit != rawText.end(); ++cit) {
+    auto cit = rawText.begin();
+    while(cit != rawText.end()) {
         switch(*cit)
         {
         case '(':
@@ -24,12 +25,26 @@ int lexString(const std::string& rawText, std::vector<std::pair<TokenId, std::st
             currentToken = TokenId::Div;
             break;
         //ignore whitespace
+        case '\n':
         case '\t':
         case ' ':
+            currentToken = TokenId::NullToken;
+            break;
         default:
-            return -1; //TODO: error codes
+            //ASCII 0 to 9 are 0x30 to 0x39
+            if(*cit - 0x30 < 10 && *cit - 0x30 >= 0) {
+                currentToken = TokenId::Num;
+            } else {
+                return -1; //TODO: error codes
+            }
         }
-        tokens.push_back(std::make_pair(currentToken, cit));
+        if(currentToken != TokenId::NullToken) {
+            tokens.push_back(std::make_pair(currentToken, cit));
+        }
+        ++cit;
+        while(cit != rawText.end() && (*cit - 0x30 < 10 && *cit - 0x30 >= 0) && currentToken == TokenId::Num) {
+            ++cit;
+        }
     }
     tokens.push_back(std::make_pair(TokenId::NullToken, rawText.end()));
     return 0;

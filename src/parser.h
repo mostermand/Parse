@@ -9,20 +9,22 @@ class ParseTree {
 public:
     ParseTree();
     ParseTree(TokenId label, ParseTree* left, ParseTree* right);
-    ParseTree(int num);
+    ParseTree(double num);
 
-    static int parse(const std::vector<std::pair<TokenId, std::string::const_iterator> >& tokens);
+    static ParseTree& parse(const std::vector<std::pair<TokenId, std::string::const_iterator> >& tokens, std::vector<ParseTree>& nodeContainer);
 
     int setOperator(TokenId label, ParseTree* left, ParseTree* right);
-    int setNum(int num);
+    int setNum(double num);
 
     TokenId getLabel();
-    int getNum();
+    double getNum();
+    ParseTree* getLeft();
+    ParseTree* getRight();
 private:
     ParseTree* left;
     ParseTree* right;
     TokenId label;
-    int num;
+    double num;
 };
 
 #endif

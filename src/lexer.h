@@ -5,14 +5,14 @@
 #include <vector>
 
 enum class TokenId {
+    NullToken,
     OpenParen,
     CloseParen,
     Plus,
     Minus,
     Prod,
     Div,
-    Num,
-    NullToken
+    Num
 };
 
 int lexString(const std::string& rawText, std::vector<std::pair<TokenId, std::string::const_iterator> >& tokens);
